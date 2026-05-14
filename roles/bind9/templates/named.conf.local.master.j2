@@ -1,0 +1,11 @@
+zone "{{ dns_zone }}" {
+        type master;
+        file "/etc/bind/zones/db.{{ dns_zone }}";
+        allow-update { none; };
+};
+
+zone "{{ reverse_zone }}" {
+        type master;
+        file "/etc/bind/zones/{{ reverse_zone_file }}";
+        allow-update { none; };
+};

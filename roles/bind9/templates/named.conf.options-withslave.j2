@@ -1,0 +1,33 @@
+acl cluster_net { {{ lan_cidr }}; };
+{% if 'dns_master' in group_names %}
+acl slaves { {{ dns2_ip }}; };
+{% endif %}
+
+options {
+        directory "/var/cache/bind";
+
+        listen-on { 127.0.0.1; {{ ansible_host }}; };
+        listen-on-v6 { none; };
+
+        allow-query { cluster_net; };
+
+        recursion yes;
+        allow-recursion { cluster_net; };
+
+{% if 'dns_master' in group_names %}
+        allow-transfer { slaves; };
+        also-notify { {{ dns2_ip }}; };
+{% else %}
+        allow-transfer { none; };
+{% endif %}
+
+        dnssec-validation auto;
+
+        forwarders {
+{% for f in dns_forwarders %}
+                {{ f }};
+{% endfor %}
+        };
+
+        version none;
+};

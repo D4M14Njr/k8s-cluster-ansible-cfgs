@@ -1,0 +1,14 @@
+$TTL {{ dns_ttl }}
+@       IN SOA  dns1.{{ dns_zone }}. admin.{{ dns_zone }}. (
+                {{ dns_serial }}
+                3600
+                900
+                604800
+                300 )
+
+        IN NS   dns1.{{ dns_zone }}.
+        IN NS   dns2.{{ dns_zone }}.
+
+{% for p in ptr_records %}
+{{ "%-4s"|format(p.last_octet) }} IN PTR  {{ p.fqdn }}
+{% endfor %}

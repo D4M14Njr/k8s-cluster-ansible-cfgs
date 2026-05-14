@@ -1,0 +1,11 @@
+network:
+  version: 2
+  ethernets:
+    {{ cluster_interface }}:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+        - {{ ansible_host }}/{{ cluster_prefix }}
+      nameservers:
+        addresses: [{{ dns_servers | join(', ') }}]
+        search: [{{ dns_search | join(', ') }}]

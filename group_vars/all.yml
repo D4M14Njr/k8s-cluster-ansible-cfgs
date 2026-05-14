@@ -1,0 +1,44 @@
+dns_zone: "lab.corp.example.com"
+dns_forwarders:
+  - "1.1.1.1"
+  - "8.8.8.8"
+
+lan_cidr: "192.168.100.0/24"
+
+dns1_ip: "192.168.100.100"
+dns2_ip: "192.168.100.101"
+
+reverse_zone: "100.168.192.in-addr.arpa"   # для /24 192.168.100.0/24
+reverse_zone_file: "db.192.168.100"
+
+# записи (forward)
+dns_records:
+  - { name: "dns1", ip: "{{ dns1_ip }}" }
+  - { name: "dns2", ip: "{{ dns2_ip }}" }
+  - { name: "k8s-cp1", ip: "192.168.100.2" }
+  - { name: "k8s-cp2", ip: "192.168.100.3" }
+  - { name: "k8s-cp3", ip: "192.168.100.4" }
+  - { name: "k8s-w1", ip: "192.168.100.10" }
+  - { name: "k8s-w2", ip: "192.168.100.11" }
+  - { name: "k8s-w3", ip: "192.168.100.12" }
+
+# PTR (reverse): последний октет -> fqdn
+ptr_records:
+  - { last_octet: "100", fqdn: "dns1.{{ dns_zone }}." }
+  - { last_octet: "101", fqdn: "dns2.{{ dns_zone }}." }
+  - { last_octet: "2", fqdn: "k8s-cp1.{{ dns_zone }}." }
+  - { last_octet: "3", fqdn: "k8s-cp2.{{ dns_zone }}." }
+  - { last_octet: "4", fqdn: "k8s-cp3.{{ dns_zone }}." }
+  - { last_octet: "10", fqdn: "k8s-w1.{{ dns_zone }}." }
+  - { last_octet: "11", fqdn: "k8s-w2.{{ dns_zone }}." }
+  - { last_octet: "12", fqdn: "k8s-w3.{{ dns_zone }}." }
+
+# serial зоны
+dns_serial: "2026051401"
+dns_ttl: 300
+
+
+cluster_interface: "enp0s8"
+cluster_prefix: 24
+dns_servers: ["192.168.100.100", "192.168.100.101"]
+dns_search: ["lab.corp.example.com"]

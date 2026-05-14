@@ -1,0 +1,14 @@
+$TTL {{ dns_ttl }}
+@       IN SOA  dns1.{{ dns_zone }}. admin.{{ dns_zone }}. (
+                {{ dns_serial }} ; serial
+                3600       ; refresh
+                900        ; retry
+                604800     ; expire
+                300 )      ; negative cache
+
+        IN NS   dns1.{{ dns_zone }}.
+        IN NS   dns2.{{ dns_zone }}.
+
+{% for r in dns_records %}
+{{ "%-12s"|format(r.name) }} IN A    {{ r.ip }}
+{% endfor %}

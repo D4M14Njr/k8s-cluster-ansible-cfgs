@@ -1,0 +1,8 @@
+- name: Deploy netplan override for enp0s8
+  template:
+    src: 90-enp0s8-cluster.yaml.j2
+    dest: /etc/netplan/90-enp0s8-cluster.yaml
+    owner: root
+    group: root
+    mode: "0600"
+  notify: Netplan apply

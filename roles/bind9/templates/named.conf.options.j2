@@ -1,0 +1,26 @@
+acl cluster_net { {{ lan_cidr }}; };
+
+
+options {
+        directory "/var/cache/bind";
+
+        listen-on { 127.0.0.1; {{ ansible_host }}; };
+        listen-on-v6 { none; };
+
+        allow-query { cluster_net; };
+
+        recursion yes;
+        allow-recursion { cluster_net; };
+
+        allow-transfer { none; };
+
+        dnssec-validation auto;
+
+        forwarders {
+{% for f in dns_forwarders %}
+                {{ f }};
+{% endfor %}
+        };
+
+        version none;
+};

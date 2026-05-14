@@ -1,0 +1,11 @@
+zone "{{ dns_zone }}" {
+        type slave;
+        file "/var/cache/bind/slave/db.{{ dns_zone }}";
+        masters { {{ dns1_ip }}; };
+};
+
+zone "{{ reverse_zone }}" {
+        type slave;
+        file "/var/cache/bind/slave/{{ reverse_zone_file }}";
+        masters { {{ dns1_ip }}; };
+};
